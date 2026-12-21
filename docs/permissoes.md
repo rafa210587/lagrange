@@ -59,7 +59,7 @@ O estado fica em **Configurações → Permissões → Shell confinado**:
 
 - Mostra se o shell está ativo e com que motor. Se estiver indisponível, os comandos vão para o terminal do Windows, sempre com aprovação.
 - Lista as ferramentas encontradas na máquina e se cada uma **roda confinado**. Uma ferramenta instalada numa pasta que o contêiner não lê mostra **Liberar** seguido do nome dela: o botão dá leitura e execução daquela pasta ao shell confinado, e o Windows pede confirmação de administrador.
-- Quando há mais de um motor, você escolhe entre **AppContainer** (o padrão, sem instalação) e **Contas do sandbox** (contas locais próprias; **Instalar**, **Reparar** e **Remover contas** pedem administrador). Trocar o motor reinicia o projeto.
+- Quando há mais de um motor, você escolhe entre **AppContainer** (o padrão, sem instalação) e **Contas do sandbox** (contas locais próprias; **Instalar**, **Reparar** e **Remover contas** pedem administrador). Trocar o motor reinicia o projeto. Se o escolhido falhar, o shell confinado fica indisponível e mostra o motivo; outro motor só será preparado após sua escolha explícita.
 
 ## Internet no shell confinado
 
