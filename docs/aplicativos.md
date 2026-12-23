@@ -26,7 +26,7 @@ Unity com um projeto existente:
 
 A primeira preparação baixa a integração de cada programa, numa versão fixa; precisa de internet. No Unity, o pacote vem do GitHub pelo Package Manager, que usa o Git.
 
-Compilar scripts e rodar testes do Unity executam o código C# do projeto como o seu usuário, fora do sandbox. Por isso pedem aprovação mesmo no **Aprovar por mim**.
+Compilar scripts e rodar testes do Unity executam o código C# do projeto como o seu usuário. Por isso pedem aprovação mesmo no **Aprovar por mim**.
 
 ## Aseprite
 
