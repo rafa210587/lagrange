@@ -19,9 +19,21 @@ A chave **Usar memória nas conversas** liga ou desliga a consulta: ligada, o as
 
 O assistente pode propor uma memória durante a conversa. Ela aparece ali mesmo como **Memória proposta: …**, com **Confirmar** e **Rejeitar**, e só entra no contexto depois que você confirma. Uma proposta para **Você** vale fora do projeto, então antes disso ela pede aprovação como qualquer ação com efeito. As propostas também ficam no topo da lista em **Personalização**, marcadas como **Proposta**.
 
+### Revisão diária
+
+Vem ligada. Uma vez por dia, com o projeto aberto, o seu modelo lê até 5 conversas com novidade e procura o que vale lembrar. Isso gasta tokens do modelo escolhido.
+
+- O que você disse com todas as letras é guardado e avisado.
+- O que o modelo deduziu, ou vale para a equipe, espera em **Ferramentas do projeto → Memória** até você escolher **Guardar** ou **Descartar**.
+- Tudo o que foi guardado sozinho fica listado ali, com **Esquecer**.
+
+Para desligar, desmarque **Procurar sozinho o que vale lembrar** ou use `/features revisao-da-memoria off`. **Aprender com esta conversa** (`/learn`) faz a leitura na hora.
+
 ### Adicionar, editar, esquecer
 
 - Para adicionar: escreva no campo abaixo das listas, escolha **Guardar em Você** ou **Guardar neste projeto** e clique em **Salvar**. O que você adiciona já entra confirmado.
+- Ou use um comando: `/remember` neste projeto, `/remember-global` em todos, `/remember-session` só nesta conversa e `/remember-shared` para a equipe.
+- `/recall <palavras>` procura no que foi guardado em todos esses lugares. No terminal, `/recordar <palavras>`.
 - Clique numa memória para abrir: **Editar**, **Mover para Você** (só as do projeto) e **Esquecer**.
 - **Esquecer** remove o texto e impede que ele volte nas buscas. Não apaga conversas antigas nem arquivos que você já exportou.
 - Duas memórias que se contradizem ficam fora das conversas até você esquecer a que deixou de valer.
@@ -33,6 +45,10 @@ O assistente pode propor uma memória durante a conversa. Ela aparece ali mesmo 
 
 No terminal, `/lembrar <texto>` guarda uma memória e `lagrange memory export` / `lagrange memory import` fazem o mesmo que os botões; veja [Terminal e VS Code](terminal-e-vscode.md).
 
+### Memória da equipe
+
+Notas em `.lagrange/memoria.md`, versionadas com o projeto e lidas em todas as conversas. Edite em **Ferramentas do projeto → Extensões**; veja [Ferramentas do projeto](ferramentas-do-projeto.md#extensões).
+
 ## Skills
 
 Uma skill é uma pasta com um `SKILL.md`: instruções que o assistente carrega quando a tarefa pede. Ele sempre vê o nome e a descrição; o arquivo inteiro só entra no contexto quando usado.
@@ -41,6 +57,8 @@ Veja e ligue as skills em **Configurações → Skills**:
 
 - **Do Lagrange**: as que vêm com o app e as dos pacotes instalados, cada uma com uma chave para ligar ou desligar. Cada linha mostra a estimativa de tokens (**Catálogo ≈ …** e **ao usar ≈ …**) e o uso no período escolhido (**1 dia**, **7 dias**, **30 dias**).
 - **Dos projetos**: as que o próprio projeto traz em `.agents/skills` ou `.claude/skills` (uma subpasta por skill, com `SKILL.md`). Essas valem automaticamente no projeto; para tirar, tire a pasta.
+
+Entre as do Lagrange há skills para criar Word, Excel, PowerPoint, Markdown e páginas; escrever fluxos e skills; trazer a configuração do Claude Code; e trabalhar com testes primeiro, depuração e revisão. Se o projeto tem uma skill com o mesmo nome, vale a do projeto.
 
 ### Instalar um pacote de uma pasta
 
