@@ -45,13 +45,13 @@ Projetos, conversas, chaves e configurações são mantidos em todos os casos.
 
 Fechar a janela não encerra os projetos: cada projeto aberto continua com o seu motor em segundo plano (cerca de 1 GB de memória cada), e sair do `lagrange` no terminal também não fecha o projeto. Além disso, alguns segundos depois de você abrir o app, os dois projetos usados por último são iniciados em segundo plano.
 
-Um projeto fecha sozinho quando ninguém olha para ele há 30 minutos, ou quando há mais de três abertos (fecha o visto há mais tempo). Isso não acontece enquanto ele está respondendo, tem um subagente trabalhando, um terminal aberto no painel **Terminal**, uma automação ativa ou um site publicado por um workflow. Ao voltar para ele, ele inicia de novo.
+Um projeto fecha sozinho quando ninguém olha para ele há 30 minutos, ou quando há mais de três abertos (fecha o visto há mais tempo). Isso não acontece enquanto ele está respondendo, tem um subagente trabalhando, um terminal aberto no painel **Terminal** ou uma automação ativa. Ao voltar para ele, ele inicia de novo.
 
 Para encerrar um projeto agora:
 
 1. Abra o projeto no app.
 2. Use **Fechar projeto** no menu **⋮** do projeto, na barra lateral, ou em **Arquivo → Fechar projeto**.
-3. Confirme em **Pausar e fechar projeto**: workflows ativos são pausados antes; arquivos, conversas e pendências ficam guardados.
+3. Confirme em **Pausar e fechar projeto**: arquivos, conversas e pendências ficam guardados.
 
 Se a janela travou ou foi fechada à força e o projeto continuou rodando, abra esse projeto de novo pelo app: ele reencontra o que está rodando, e aí você usa **Fechar projeto**. Se nem assim ele fechar, reinicie o Windows.
 
@@ -88,6 +88,5 @@ O Lagrange não tem configuração de proxy. O motor do assistente não recebe a
 | `Gateway do projeto em … ms` | O projeto não abriu; a mensagem diz por quê (por exemplo, pasta não encontrada) |
 | `Modelo: …` | Nenhum modelo escolhido; escolha no app ou com `lagrange model` |
 | `Modelos disponíveis: …` | Nenhum provedor conectado; configure a chave em **Configurações → Modelos** |
-| Shell confinado | Motor em uso, rede e ferramentas; se estiver indisponível, mostra o motivo e os comandos rodam no terminal do Windows, com aprovação ([Permissões e aprovações](permissoes.md)) |
 
 A última linha mostra o projeto e o modo de acesso. Os outros comandos do terminal estão em [Terminal e VS Code](terminal-e-vscode.md).
