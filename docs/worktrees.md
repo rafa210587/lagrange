@@ -34,13 +34,15 @@ As permissões são explicadas em [permissões](permissoes.md) e a memória em [
 Num projeto com Git, a aba **Mudanças** do painel lateral mostra as **Mudanças não commitadas** da pasta da conversa, seja o projeto ou a worktree. Os arquivos alterados nesta conversa levam a marca ●. Use **Atualizar** quando aparecer "O agente alterou arquivos desde esta leitura."
 
 - **Comentar uma linha:** clique na linha do diff, escreva e clique em **Comentar**. Os comentários se acumulam; **Enviar N comentário(s) ao agente** manda todos de uma vez como mensagem na conversa.
-- **Revisar mudanças:** um subagente que só lê revisa as mudanças não commitadas e lista achados com arquivo e linha. Cada achado tem **Ver** e **Comentar**. A revisão tem limite de 10 minutos e não começa uma resposta nova na conversa. Arquivos sensíveis aparecem como ocultos e ficam fora da revisão.
+- **Revisar mudanças:** um subagente que só lê revisa as mudanças não commitadas e lista achados com arquivo e linha. Cada achado tem **Ver** e **Comentar**. Outro modelo, quando há um conectado, tenta derrubar cada achado; os refutados aparecem como descartados. A revisão tem limite de 25 minutos e não começa uma resposta nova na conversa. Arquivos sensíveis aparecem como ocultos e ficam fora da revisão.
+
+Para preparar, reverter e commitar pela janela, veja [Ferramentas do projeto](ferramentas-do-projeto.md#git).
 
 ## Commitar e integrar uma worktree
 
 A integração junta a branch da worktree ao projeto de origem. Ela é feita **a partir do projeto de origem**, nunca de dentro da worktree.
 
-1. Na worktree, commite o trabalho. Peça ao assistente ou use o seu próprio Git. A integração só leva o que está commitado, e a worktree precisa estar sem alterações pendentes.
+1. Na worktree, commite o trabalho. Peça ao assistente, use **Ferramentas do projeto → Git** ou o seu próprio Git. A integração só leva o que está commitado, e a worktree precisa estar sem alterações pendentes.
 2. Feche a worktree: no **⋮** dela em **Projetos**, **Fechar projeto**.
 3. Abra o projeto de origem. Se você estiver dentro da worktree, **Configurações → Projeto** mostra **Abrir projeto de origem**.
 4. No projeto de origem, vá em **Configurações → Projeto → Áreas de trabalho isoladas** e escolha a tarefa em **Tarefa Worktree**. O diff contra o commit de partida aparece sozinho. **Revisar alterações** lê esse diff de novo.
