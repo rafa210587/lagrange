@@ -4,13 +4,13 @@ O Lagrange é um assistente de IA para Windows que trabalha nos seus projetos us
 
 Você usa pela janela do app, pelo terminal ou dentro do VS Code, e as três formas compartilham o mesmo projeto, as mesmas conversas e a mesma memória. O assistente roda na sua máquina; só o modelo fica na nuvem do provedor.
 
-O suporte a macOS, com janela nativa e Seatbelt offline, está em validação; o controle visual de aplicativos continua só no Windows.
+O suporte a macOS, com janela nativa, está em validação; o controle visual de aplicativos continua só no Windows.
 
 Este repositório guarda só o instalador e as versões publicadas. O código-fonte é privado.
 
 ![O Lagrange corrigindo um bug: o pedido, a causa encontrada, o arquivo editado e um subagente revisando os testes](docs/conversa.png)
 
-| No modo padrão, editar arquivos e rodar comandos fora do sandbox pede aprovação | Subagentes trabalham em paralelo, e você acompanha cada um |
+| No modo padrão, editar arquivos e rodar comandos pede aprovação | Subagentes trabalham em paralelo, e você acompanha cada um |
 |---|---|
 | ![Cartão pedindo aprovação para rodar npm test, com as opções aprovar uma vez, sempre permitir este comando ou rejeitar](docs/aprovacao.png) | ![Painel lateral com a tarefa, o raciocínio e os arquivos lidos por um subagente](docs/subagentes.png) |
 
@@ -27,18 +27,20 @@ As imagens são de um projeto de demonstração e são geradas a cada versão, a
 - **Projetos.** Cada projeto (uma pasta, com ou sem Git, ou um projeto guardado pelo app) tem as suas conversas, memória, regras e consumo. Há também conversas pessoais, fora de qualquer projeto.
 - **Subagentes.** Uma conversa pode entregar partes do trabalho a subagentes, que analisam ou editam em paralelo; cada subagente que edita usa a sua própria worktree. Você acompanha cada um e pode abrir a conversa de qualquer subagente.
 - **Permissões.** Três modos:
-  - **Solicitar aprovação** (padrão): ler o projeto e rodar comandos dentro do sandbox não pedem; editar arquivos e rodar comandos fora do sandbox viram um cartão para você aprovar.
-  - **Aprovar por mim**: edita arquivos do projeto e usa os aplicativos preparados sem pedir.
-  - **Acesso completo**: roda também comandos fora do sandbox, com o seu usuário do Windows, sem pedir.
+  - **Solicitar aprovação** (padrão): ler o projeto não pede; editar arquivos e rodar comandos viram um cartão para você aprovar.
+  - **Aprovar por mim**: edita arquivos do projeto e usa os aplicativos preparados sem pedir. Comandos continuam pedindo.
+  - **Acesso completo**: roda também comandos, com o seu usuário do Windows, sem pedir.
 
-  Pastas de segredos (`.env`, chaves, `.ssh`…) e a pasta do app ficam bloqueadas para as ferramentas de arquivo em todos os modos. Aprovações "sempre" podem ser revistas e revogadas. A política é aplicada pelo código, não pelo prompt.
-- **Shell confinado.** Os comandos do agente rodam num sandbox do Windows (AppContainer), sem rede e sem acesso ao resto do seu perfil. Dentro do projeto, o sandbox lê tudo, inclusive arquivos como `.env`. A internet fica desligada até você ligar, por projeto.
+  Arquivos de segredos (`.env`, chaves, `.ssh`…) ficam bloqueados para as ferramentas de arquivo em todos os modos. Outras pastas fora do projeto pedem aprovação, menos em **Acesso completo**. Aprovações "sempre" podem ser revistas e revogadas. A política é aplicada pelo código, não pelo prompt.
+- **Comandos.** Rodam com o seu usuário, sem isolamento do sistema: um comando aprovado pode ler e alterar o que você pode, inclusive fora do projeto. Leia o cartão antes de aprovar.
 - **Worktrees e desfazer.** Cada conversa pode trabalhar numa worktree separada: você revisa o diff e integra quando quiser. Também dá para desfazer a última resposta ou voltar a qualquer mensagem; isso restaura os arquivos que o agente mudou, então uma edição sua feita depois nesses mesmos arquivos também volta.
 - **Aplicativos.** O navegador (contido), o Blender e o Unity, preparados pelo próprio app, com cada ação visual autorizada na sessão. Servidores MCP (GitHub, bancos de dados, ferramentas de design…) podem ser conectados por projeto.
-- **Workflows** (experimental): tarefas de várias etapas executadas por subagentes, que você aprova antes de rodar.
-- **Terminal, preview e pull requests** na própria janela.
-- **Memória e skills.** O que ele aprende sobre o projeto vira memória que você confirma, exporta e importa; skills estendem o que ele sabe fazer.
-- **Automações agendadas**, com limite de duração e, quando o preço do modelo é conhecido, orçamento definido na criação. Elas leem o projeto, mas não o alteram nem rodam comandos.
+- **Qualidade.** Repetir um pedido até um comando passar, com limite de rodadas, gasto e tempo; revisão conferida por outro modelo; comparação de soluções em cópias separadas.
+- **Git e pull requests.** Preparar, reverter, commitar e enviar; prever conflitos entre branches; acompanhar pull requests e mesclar uma revisão que você autorizou.
+- **Extensões.** Importar skills, agentes, regras, comandos e MCPs do Claude Code; ler plugins públicos nesse formato; rodar comandos seus em eventos.
+- **Editor, terminal e preview** na própria janela.
+- **Memória e skills.** O que você diz com todas as letras é guardado com um aviso; o que ele deduz espera a sua confirmação. Você edita, exporta, importa e desliga; skills estendem o que ele sabe fazer.
+- **Automações agendadas**, com limite de duração e, quando o preço do modelo é conhecido, orçamento definido na criação. Por padrão, só leem o projeto; você pode deixar que abram uma conversa com as aprovações normais. Podem rodar com o app fechado, se você ligar.
 - **Custo.** Consumo de tokens e custo por conversa, por modelo e por projeto. O **Limite de custo** do projeto (em **Configurações**) barra a chamada antes de ela acontecer; vem vazio, ou seja, sem teto de gasto até você definir um.
 - **Modo plano e imagens** por conversa, **esforço de raciocínio** para todos os projetos (escolhido embaixo da caixa de mensagem), e avisos na área de trabalho quando algo pede a sua atenção com o app em segundo plano.
 
@@ -55,7 +57,7 @@ bash /tmp/lagrange-install.sh
 
 Abra `~/Applications/Lagrange.app`. O comando fica em `~/.local/bin/lagrange`; adicione essa pasta ao PATH se necessário. Estado e versões ficam em `~/Library/Application Support/HarnessAI`. A janela é nativa; credenciais usam o Keychain. A assinatura é local, sem notarização Apple; a aceitação interativa ainda está pendente. Para atualizar, encerre os workspaces pelo app, execute o instalador e reabra.
 
-O shell do agente usa Seatbelt, sem rede, somente após passar nos testes de isolamento ao abrir o projeto. Não requer Claude Code ou conta Anthropic. O shell do host autorizado, o modo de acesso total e aplicativos externos não ficam dentro dessa proteção. A validação real em macOS ainda está pendente.
+Os comandos do agente rodam com o seu usuário, sem isolamento do sistema, como no Windows. Não requer Claude Code ou conta Anthropic. A validação real em macOS ainda está pendente.
 
 ### Windows
 
@@ -136,9 +138,10 @@ Abra uma pasta confiável e clique no ícone **ℒ** na barra lateral (ou **Ctrl
 ### 5. Guias
 
 - [Primeiros passos](docs/primeiros-passos.md): projeto, chave e primeira conversa
-- [Permissões e aprovações](docs/permissoes.md): os três modos, o shell confinado, a internet por projeto e as regras "sempre"
+- [Permissões e aprovações](docs/permissoes.md): os três modos, os comandos e as regras "sempre"
 - [Worktrees, revisão, integração e desfazer](docs/worktrees.md)
-- [Subagentes e workflows](docs/subagentes-e-workflows.md)
+- [Subagentes](docs/subagentes-e-workflows.md)
+- [Ferramentas do projeto](docs/ferramentas-do-projeto.md): qualidade, Git, extensões e editor
 - [Automações agendadas](docs/automacoes.md)
 - [Memória e skills](docs/memoria-e-skills.md)
 - [Servidores MCP por projeto](docs/mcp.md)
@@ -211,7 +214,7 @@ O que sai dela:
 - para o provedor do modelo que você escolheu: o que você escreve e o que o assistente lê para responder;
 - a cotação do dólar no Banco Central (PTAX), para mostrar custos em reais;
 - uma consulta, a cada 12 horas, à última versão publicada neste repositório (`api.github.com`), que pode ser desligada em **Configurações → Geral**; e, quando você clica em **Atualizar agora**, o download do instalador;
-- quando você usa a função correspondente: as páginas que o navegador abre; a busca na web e a busca de imagens, que enviam o termo buscado ao serviço de busca; os servidores MCP que você conectou; as consultas ao registro de MCP, ao npm e ao PyPI ao propor um MCP novo; e o download, do GitHub, das integrações com Unity e com o controle de aplicativos, na primeira preparação.
+- quando você usa a função correspondente: o envio de branches e o estado de pull requests, ao seu servidor Git e ao GitHub; os plugins lidos do GitHub; os artefatos do claude.ai, pelo seu Claude Code; as páginas que o navegador abre; a busca na web e a busca de imagens, que enviam o termo buscado ao serviço de busca; os servidores MCP que você conectou; as consultas ao registro de MCP, ao npm e ao PyPI ao propor um MCP novo; e o download, do GitHub, das integrações com Unity e com o controle de aplicativos, na primeira preparação.
 
 ## Limitações conhecidas
 
