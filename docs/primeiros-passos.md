@@ -15,7 +15,7 @@ A janela abre nas **Conversas pessoais**. No alto, à esquerda, dois botões tro
    - **Usar uma pasta (opcional)**: liga uma pasta que já existe. Os arquivos ficam onde estão.
    - **Criar projeto**, com um nome: o app cria e guarda a pasta do projeto em `%LOCALAPPDATA%\HarnessAI-Workspaces\projects`.
 
-O Git é opcional. Uma pasta com Git vira projeto de código: comandos rodam no shell confinado sem pedir aprovação (veja [Permissões](permissoes.md)) e cada conversa pode ter a sua worktree (veja [Worktrees](worktrees.md)). Se você criar o Git depois, o menu **⋮** do projeto oferece **Promover a projeto de código**.
+O Git é opcional. Uma pasta com Git vira projeto de código: as mudanças aparecem para revisão e cada conversa pode ter a sua worktree (veja [Worktrees](worktrees.md)). Se você criar o Git depois, o menu **⋮** do projeto oferece **Promover a projeto de código**.
 
 Cada projeto tem as suas conversas, memória, aprovações, modelo e consumo.
 
@@ -56,12 +56,18 @@ Quando o assistente quer fazer algo com efeito, aparece um cartão de aprovaçã
 
 **Plano** (no alto da conversa, ou **Visualizar → Modo plano**): o assistente lê e planeja, mas não escreve arquivos, não roda comandos e não cria subagentes. Quando o plano estiver bom, clique em **Aprovar plano e executar**. Vale para aquela conversa e não existe nas conversas pessoais.
 
+**Visuais na resposta:** um bloco `svg` ou uma página `html` completa aparece desenhada na conversa, com **Código** e **Ampliar**. Um trecho de HTML só roda se você clicar em **Ver ao vivo**. A página roda isolada: sem internet, sem seus arquivos e sem acesso ao app.
+
 ## Conversas pessoais e de projeto
 
 - **Conversas pessoais** ficam fora de qualquer projeto: sem pasta, sem modo plano. Arquivos que o assistente gerar nelas vão para `%LOCALAPPDATA%\HarnessAI-Workspaces\chats`.
 - **Conversas de projeto** trabalham na pasta do projeto e aparecem embaixo dele em **Projetos**, e em **Neste workspace** quando ele está aberto.
 
 **Buscar conversas** (**Ctrl+K**) procura nos títulos e nas mensagens. **Mostrar arquivadas** inclui as arquivadas.
+
+## Trazer um repositório do GitHub
+
+Ao escolher um projeto, clique em **Trazer do GitHub** ou use `/repo dono/nome`. Busque um repositório seu ou informe `dono/nome` ou um endereço `https://`. Com o `gh` conectado, a busca inclui os privados. O repositório vai para `~/Code`, ou para a pasta que você escolher, e entra na lista de projetos. Uma pasta que já existe só é usada se for o mesmo repositório.
 
 ## Menu da conversa
 
@@ -70,6 +76,8 @@ O **⋮** ao lado de cada conversa abre:
 | Item | O que faz |
 |---|---|
 | **Renomear…** | Muda o título. |
+| **Ver lado a lado** | Abre a conversa ao lado da atual, acompanha as respostas e permite responder. Aprovações continuam na própria conversa. |
+| **Criar grupo com esta conversa…** / **Adicionar a um grupo…** | Junta conversas em **Grupos**, no alto da barra lateral. Uma conversa fica em um grupo só. |
 | **Arquivar** / **Desarquivar** | Tira da lista (ou devolve); nada é apagado. |
 | **Mover para projeto…** | Leva a conversa, com todo o histórico, para outro projeto ou para as **Conversas pessoais**. Os arquivos do projeto não são copiados. |
 | **Continuar em nova conversa** | Copia o histórico inteiro para uma conversa nova (bifurca a conversa toda); a original fica como está. |
@@ -77,9 +85,11 @@ O **⋮** ao lado de cada conversa abre:
 | **Criar backup completo…** | Gera um JSON com tudo, inclusive argumentos de ferramentas e possíveis segredos. Pede o título exato; guarde o arquivo com cuidado. |
 | **Excluir…** | Apaga a conversa permanentemente. |
 
+Na caixa de mensagem, `/export` salva a conversa em Markdown na pasta do projeto e `/compact` resume o histórico na hora para liberar contexto.
+
 Uma conversa de outro projeto mostra só **Abrir conversa**. **Arquivo → Importar conversa…** traz de volta uma cópia exportada (até 16 MiB, salva dentro do projeto).
 
-Embaixo de cada mensagem sua há **Copiar mensagem**, **Reprocessar: enviar esta mensagem de novo**, **Bifurcar: nova conversa a partir daqui** e **Desfazer até aqui**.
+Embaixo de cada mensagem sua há **Copiar mensagem**, **Reprocessar: enviar esta mensagem de novo**, **Bifurcar: nova conversa a partir daqui**, **Desfazer até aqui** e, em projetos, **Abrir subconversa com esta mensagem**: ela trabalha separada, só lendo ou editando uma cópia, e avisa quando terminar.
 
 ## Tema
 
@@ -92,8 +102,9 @@ Fechar a janela não fecha os projetos: cada projeto aberto continua rodando, co
 - Um projeto que você não olha há **30 minutos** e que não está trabalhando é suspenso.
 - No máximo **três** projetos ficam ligados. Ao abrir um quarto, o que você viu há mais tempo é suspenso.
 - Nenhum dos dois suspende um projeto que está respondendo, com subagente trabalhando, com terminal aberto ou com automação ativa.
+- Enquanto o agente trabalha, o computador não entra em suspensão sozinho. Para mudar, desligue **Manter o computador acordado durante o trabalho** em **Configurações → Geral**.
 - Um projeto suspenso volta sozinho quando você o abre de novo. As conversas pessoais não são suspensas.
 
-Para fechar um projeto de vez: **Arquivo → Fechar projeto**, ou **⋮** do projeto → **Fechar projeto**. O app pede confirmação em **Pausar e fechar projeto**; workflows ativos são pausados e arquivos, conversas e pendências ficam guardados.
+Para fechar um projeto de vez: **Arquivo → Fechar projeto**, ou **⋮** do projeto → **Fechar projeto**. O app pede confirmação em **Pausar e fechar projeto**; arquivos, conversas e pendências ficam guardados.
 
 O **⋮** do projeto também tem **Remover da lista…** (só o atalho sai; pasta, conversas e memória ficam) e **Excluir dados do projeto…** (apaga conversas, memória, aprovações e consumo guardados pelo app, mas nenhum arquivo da sua pasta; pede o nome exato).
