@@ -21,6 +21,14 @@ O painel **Custos** mostra o consumo deste projeto:
 
 O painel tem um gráfico e uma tabela por moeda. Para cada uma mostra "Total conhecido" e quantos itens ficaram sem custo. Itens sem moeda informada ficam numa seção própria, **Moeda não informada**. O painel lê no máximo os 10.000 registros mais recentes e avisa quando o resultado foi limitado. Períodos sem consumo não aparecem.
 
+**De onde veio o gasto**, embaixo do gráfico, separa o mesmo período em três tabelas:
+
+- por forma de acesso: chave de API ou assinatura;
+- pelas conversas que mais usaram;
+- pelos projetos deste computador.
+
+A coluna **Assinatura** mostra o valor de tabela do que rodou no Claude Code, no Codex ou no Grok. Esse valor não foi cobrado e não entra em **Cobrado**.
+
 Em **BRL**, só os custos em dólar são convertidos, pela cotação de venda PTAX do Banco Central. A cotação é buscada na internet e guardada por até 6 horas. Sem ela, o painel mostra "Cotação BRL indisponível" em vez de converter.
 
 Em **Dados de consumo**, na mesma página:
@@ -42,5 +50,7 @@ Fica em **Configurações → Permissões → Limite de custo** e começa vazio,
 Antes de cada chamada ao modelo, o Lagrange soma o custo registrado. Quando a soma chega ao limite, a chamada é barrada antes de acontecer, com a mensagem "Orçamento atingido; ajuste o limite na administração". A resposta que cruza o limite já foi paga. O bloqueio vale até você aumentar ou remover o limite: apague o valor e salve de novo.
 
 Com um limite ligado, um único custo desconhecido também barra as chamadas ("Orçamento não verificável: há custo desconhecido"), porque não dá para saber quanto já foi gasto. Se o seu modelo não informa preço, não use limite com ele.
+
+A revisão diária da memória também consome o seu modelo: veja [como desligar](memoria-e-skills.md#revisão-diária).
 
 As automações têm um limite próprio por execução, definido ao criá-las: veja [Automações](automacoes.md).
