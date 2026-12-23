@@ -1,6 +1,32 @@
-# Subagentes e workflows
+# Subagentes
 
-Como o assistente divide o trabalho com subagentes, como acompanhar cada um, e como usar workflows para trabalhos longos.
+Como o assistente divide o trabalho com subagentes e como acompanhar cada um. Para comparar várias soluções do mesmo pedido, veja [Ferramentas do projeto](ferramentas-do-projeto.md#comparar-soluções). Para guardar uma divisão que se repete, use os [fluxos do projeto](ferramentas-do-projeto.md#fluxos-do-projeto).
+
+Em **Orquestrar objetivo**, ao pedir a proposta ao líder, você escolhe se ele pergunta só o que muda o plano, entrevista você até não restar dúvida ou não pergunta nada.
+
+## Executar um plano até o fim
+
+Com o plano pronto em **Orquestrar objetivo**, escolha a revisão e a entrega e clique em **Aprovar e executar**. Os comandos de conferência aparecem antes, porque rodam no seu computador sem outra pergunta.
+
+1. Se há mais de uma parte, outro modelo tenta derrubar o plano, e você decide na aba **Fluxos**.
+2. Cada parte trabalha numa cópia e começa quando as que ela espera terminam.
+3. No fim, tudo é juntado numa branch do plano e as conferências rodam de novo. A sua pasta não muda. O que não está em commit fica de fora.
+
+| Entrega | O que acontece |
+|---|---|
+| **Só deixar pronto na branch** | Nada sai do computador |
+| **Enviar a branch e abrir um PR em rascunho** | Usa o seu `gh` |
+| **PR em rascunho, corrigindo os checks que falharem** | Também pede correções quando um check falha |
+| **Um PR em rascunho por parte, empilhados** | Um PR para cada parte, na ordem |
+| **Trabalhar direto na pasta do projeto, sem cópia nem branch** | As partes rodam uma de cada vez na sua pasta, junto com o que você já mudou. Funciona sem Git |
+
+Na aba **Fluxos**, **Pausar** deixa terminar o que já começou e não começa nada novo até **Continuar**. **Parar fluxo** interrompe também o que está rodando.
+
+A aba **Fluxos** mostra o tempo de cada passo pronto e a sequência mais lenta, que é a que vale dividir para terminar antes.
+
+Para um objetivo que envolve outros projetos, abra **Planejar também em outros projetos** ao pedir a proposta. Cada um ganha a sua conversa e o seu plano, que você aprova lá. No terminal, use [`lagrange plan`](terminal-e-vscode.md#plano-pelo-terminal).
+
+O Lagrange nunca mescla sozinho. O plano precisa do modo nativo: com **Assinaturas** ligado, ele não roda até o fim.
 
 ## Quando o assistente delega
 
@@ -8,8 +34,8 @@ O assistente cria subagentes por conta própria, quando a tarefa se divide em pa
 
 | Tipo | O que pode fazer | Onde trabalha |
 |---|---|---|
-| **Analisa** | Só lê: escrita e shell ficam bloqueados | Na pasta do projeto |
-| **Edita** | Altera arquivos e roda comandos no shell confinado | Numa worktree própria, criada a partir do último commit |
+| **Analisa** | Só lê: escrita e comandos ficam bloqueados | Na pasta do projeto |
+| **Edita** | Altera arquivos; não roda comandos | Numa worktree própria, criada a partir do último commit |
 
 - No máximo cinco subagentes trabalham ao mesmo tempo por projeto. Passando disso, o pedido é recusado.
 - Um subagente que edita precisa de um projeto Git com pelo menos um commit. Alterações não commitadas do projeto não entram na worktree dele.
@@ -50,10 +76,9 @@ Um especialista é um subagente com instruções, modelo e esforço próprios, d
 
 Para usar, escreva `@agente:<nome>` no chat, ou deixe o assistente escolher pelo campo **Quando usar**. O modelo e o esforço do especialista só valem quando o assistente não escolhe outros.
 
-As instruções não dão acesso a nada: arquivos, shell e aplicativos seguem as permissões de sempre.
+As instruções não dão acesso a nada: arquivos, comandos e aplicativos seguem as permissões de sempre.
 
 - Especialistas em `.claude/agents` também aparecem, mas só podem ser duplicados.
-- Workflows só enxergam um especialista depois que o arquivo dele é commitado.
 
 ## Com Assinaturas
 
@@ -69,66 +94,3 @@ Um subagente que edita trabalha numa **Linha de trabalho**: uma worktree que só
 - **Descartar**: fecha a linha. A worktree continua no disco.
 
 Uma linha fica retida quando o worker parou no meio, quando o efeito de um comando ficou incerto ou quando ele alterou arquivos que instruem agentes ou configuram o Git. Nesses casos, confira antes de liberar.
-
-## Workflows
-
-Um workflow divide um trabalho longo em etapas e tarefas, cada uma feita por um agente próprio, várias ao mesmo tempo. Nada roda antes de você aprovar o plano.
-
-### Ligar
-
-Em **Configurações → Geral**, marque **Workflows (experimental)**. Aparece o botão do modo Workflows no topo da janela, ao lado dos modos Conversa e Código. Na mesma seção:
-
-- **Condução padrão** define onde o workflow para e espera você. As opções são **Aprovar marcos: depois de refinar e antes de executar**, **Aprovar cada etapa** e **Autônomo: sem paradas entre etapas**. Cada workflow pode mudar isso depois. Perguntas dos agentes e aprovações de ferramentas valem em todos os modos.
-- **Manter o computador acordado durante workflows**: não mantém a tela ligada. O pedido é liberado com a bateria abaixo de 20% ou depois de 2 horas com tudo esperando você.
-
-### Começar
-
-Há dois caminhos:
-
-- **Pela conversa:** peça um trabalho grande. O assistente pode propor um workflow, que aparece como um cartão **Workflow proposto**, com o número de tarefas e de etapas. Clique em **Revisar e aprovar**.
-- **No modo Workflows:** clique em **Novo workflow** e preencha:
-  - **Objetivo**.
-  - **Começar**: **Do zero, neste projeto**, **A partir de uma conversa** ou **Em outro projeto**.
-  - **O que já está pronto (opcional)** e **Critérios de aceite (opcional)**.
-  - **Etapas**: refinar, planejar, decompor, construir, verificar e, com Git, **Commitar ao fim de cada tarefa** e **Abrir um pull request no fim**.
-  - **Tarefas ao mesmo tempo**: de 1 a 16, padrão 4.
-
-  Depois clique em **Propor workflow**. Um modelo escreve a proposta. **Ver o raciocínio** abre a conversa dele, e é lá que você responde se ele fizer uma pergunta.
-
-### Revisar o plano e iniciar
-
-A proposta aparece como um quadro de etapas e tarefas. Nele você pode:
-
-- marcar uma etapa como "opcional", para pulá-la;
-- marcar "parar antes", para o workflow esperar você naquele ponto;
-- se o plano pede modelos que você não habilitou, usar **Usar o automático nelas**.
-
-**Iniciar** aprova o plano e começa. Ele autoriza as edições de arquivos e os comandos no shell confinado, na área de cada tarefa. Efeitos externos, como aplicativos e imagens, continuam pedindo as suas permissões.
-
-### Acompanhar
-
-- No quadro, **Ver tarefa** mostra uma tarefa e **Ver agente** abre a conversa do agente dela.
-- As aprovações e perguntas dos agentes aparecem na fila do workflow (**Aprovar uma vez** / **Rejeitar**). Elas nunca são aprovadas automaticamente nem respondidas por outro agente.
-- Os controles do workflow:
-  - **Pausar** espera as tarefas em curso.
-  - **Forçar pausa** interrompe os agentes na hora. Os arquivos ficam, mas operações já iniciadas podem exigir conferência.
-  - **Retomar** (ou **Continuar para <etapa>**) segue depois de uma parada.
-  - **Excluir workflow** tira o workflow da lista e preserva os arquivos produzidos.
-  - **Refazer workflow** e **Refazer etapa** preparam de novo o que foi cancelado ou precisa de correção.
-- No fim aparece o **Relatório final**.
-
-### Onde fica o resultado
-
-| Projeto | Como as tarefas trabalham | Como o resultado chega ao projeto |
-|---|---|---|
-| Com Git | Em cópias isoladas. O resultado fica numa branch | **Revisar e integrar ao projeto**: a integração é recusada se o projeto tiver mudado ou tiver alterações não commitadas |
-| Sem Git | Direto na pasta, uma tarefa por vez, com uma cópia antes de cada uma | Já está na pasta. **Desfazer mudanças**, numa tarefa, volta os arquivos que ela alterou, mas os que ela criou ficam |
-
-Se o workflow rodar numa pasta separada, o app avisa "Resultado na pasta separada". Revise os arquivos antes de copiá-los ao projeto.
-
-Num site estático, o workflow pode verificar as páginas num navegador isolado e servi-las localmente. Depois aparecem **Copiar URL do site** e **Subir site novamente**.
-
-### Limites
-
-- As tarefas começam sem rede. Se o plano tem tarefas que pedem rede, o quadro mostra **Recursos e origem das personas** antes de iniciar, e **Revisar e iniciar sem rede** roda só as tarefas que não dependem dela. Acesso à rede exige uma confirmação própria; aprovar o plano não o autoriza.
-- A condução só define as paradas entre etapas e não concede permissões.
