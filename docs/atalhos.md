@@ -4,7 +4,7 @@ As teclas do app, da conversa no terminal (`lagrange`) e da extensão do VS Code
 
 ## App
 
-A lista abaixo é a mesma de **Ajuda → Atalhos de teclado** (Ctrl+/):
+**Ajuda → Atalhos de teclado** (Ctrl+/) mostra a lista e troca as teclas: clique numa ação e pressione a combinação nova. Delete remove, Esc cancela e **Restaurar** volta à tecla original. Uma combinação já usada é recusada. As teclas originais são:
 
 | Ação | Tecla |
 |---|---|
@@ -17,6 +17,8 @@ A lista abaixo é a mesma de **Ajuda → Atalhos de teclado** (Ctrl+/):
 | Copiar | Ctrl+C |
 | Selecionar tudo | Ctrl+A |
 | Buscar conversas | Ctrl+K |
+| Voltar à conversa anterior | Alt+← |
+| Avançar para a próxima conversa | Alt+→ |
 | Barra lateral | Ctrl+B |
 | Atalhos de teclado | Ctrl+/ |
 | Enviar a mensagem | Enter |
@@ -31,6 +33,8 @@ Outras teclas no app:
 - Nas sugestões de `@` e `/` da caixa de mensagem: ↑/↓ escolhe, Enter ou Tab insere, Esc fecha.
 - No menu (depois de Alt ou F10): setas, Home e End navegam; Esc fecha.
 - Na borda da barra lateral, com foco: ←/→ ajustam a largura; Home e End vão ao mínimo e ao máximo.
+- Em **Ferramentas do projeto → Arquivos**: Ctrl+S salva, Ctrl+F localiza, Ctrl+G vai à linha, Ctrl+/ comenta, Alt+↑/↓ move a linha, Ctrl+Shift+D duplica e Ctrl+M devolve o Tab à navegação.
+- Numa conversa aberta ao lado: Enter envia, Shift+Enter quebra a linha.
 - Na mensagem para um subagente: Ctrl+Enter envia ou adiciona à fila.
 - No visualizador de imagens anexadas: ←/→ passam de imagem, Esc fecha.
 
