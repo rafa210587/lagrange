@@ -11,9 +11,9 @@ Tudo aqui vale por projeto: um servidor ligado num projeto não aparece em outro
 | `.mcp.json` do repositório | Arquivo na pasta do projeto | Servidores locais que o repositório já declara (formato do Claude Code). |
 | Registro oficial, pelo chat | Pedido ao assistente | Achar e adicionar um servidor publicado, sem editar arquivo. |
 | Pacote de extensão | **Configurações → Skills** | Um servidor local seu, empacotado e reaproveitado em vários projetos. |
-| Endpoint remoto HTTPS | **Configurações → Projeto** | Um servidor na internet, sem login. |
+| Servidor pronto ou endereço HTTPS | **Configurações → Projeto** | Um servidor na internet, com ou sem login. |
 
-Um servidor local roda como um processo com o seu usuário, com acesso aos seus arquivos e à rede, fora do shell confinado. Só ligue o que você confia.
+Um servidor local roda como um processo com o seu usuário, com acesso aos seus arquivos e à rede, sem isolamento. Só ligue o que você confia.
 
 ## Servidores do `.mcp.json`
 
@@ -60,14 +60,18 @@ Instale como qualquer pacote ([Memória e skills](memoria-e-skills.md#instalar-u
 
 Em **Configurações → Projeto**, seção **Propostas MCP locais**:
 
-1. Preencha **Nome local do servidor** (começa por letra; letras, números, `_` e `-`; até 41 caracteres) e **Endpoint HTTPS**, e clique em **Pré-visualizar proposta**.
+1. Escolha um em **Servidores prontos** (GitHub, Linear, Notion, Atlassian, Sentry e outros) e clique em **Adicionar**, ou preencha **Nome local do servidor** (começa por letra; letras, números, `_` e `-`; até 41 caracteres) e **Endpoint HTTPS**, e clique em **Pré-visualizar proposta**.
 2. Confira o endereço e clique em **Aprovar proposta**. Isso ainda não conecta nem libera ferramentas.
-3. Clique em **Conectar**. O Lagrange confere o destino antes de qualquer acesso; com a conexão aberta, o cartão mostra o endereço conferido e as ferramentas que o servidor listou. Só essas podem ser usadas.
+3. Se o servidor pede acesso:
+   - **Entrar** abre a página de login dele no navegador. O pedido vale por 5 minutos.
+   - **Usar uma chave de acesso** guarda um token criado por você no serviço. O GitHub usa este caminho.
+4. Clique em **Conectar**. O Lagrange confere o destino antes de qualquer acesso; com a conexão aberta, o cartão mostra o endereço conferido e as ferramentas que o servidor listou. Só essas podem ser usadas.
 
 Restrições:
 
 - O endereço precisa ser HTTPS, com nome público (sem IP, `localhost`, `.local`, `.internal`, `.lan` e afins) e sem usuário, senha, parâmetros ou token na URL.
-- Não há login: servidores que exigem OAuth ou outra autenticação ainda não funcionam.
+- O login e a chave ficam neste computador, com a proteção de dados do Windows, e só vão para o endereço do servidor. **Sair** os apaga daqui.
+- O login exige que o servidor aceite registrar o Lagrange sozinho. Quando não aceita, use uma chave.
 - Ao reabrir o projeto, a conexão começa fechada: clique em **Conectar** de novo.
 - **Revogar consentimento local** fecha a conexão e remove as ferramentas dele; **Reconectar** refaz a conexão; **Remover** apaga uma proposta não aprovada ou revogada.
 
