@@ -4,7 +4,7 @@ O Lagrange é um assistente de IA para Windows que trabalha nos seus projetos us
 
 Você usa pela janela do app, pelo terminal ou dentro do VS Code, e as três formas compartilham o mesmo projeto, as mesmas conversas e a mesma memória. O assistente roda na sua máquina; só o modelo fica na nuvem do provedor.
 
-O suporte a macOS, com janela nativa, está em validação; o controle visual de aplicativos continua só no Windows.
+O suporte a macOS, com janela nativa, e a Linux, no navegador, está em validação; o controle visual de aplicativos continua só no Windows.
 
 Este repositório guarda só o instalador e as versões publicadas. O código-fonte é privado.
 
@@ -58,6 +58,12 @@ bash /tmp/lagrange-install.sh
 Abra `~/Applications/Lagrange.app`. O comando fica em `~/.local/bin/lagrange`; adicione essa pasta ao PATH se necessário. Estado e versões ficam em `~/Library/Application Support/HarnessAI`. A janela é nativa; credenciais usam o Keychain. A assinatura é local, sem notarização Apple; a aceitação interativa ainda está pendente. Para atualizar, encerre os workspaces pelo app, execute o instalador e reabra.
 
 Os comandos do agente rodam com o seu usuário, sem isolamento do sistema, como no Windows. Não requer Claude Code ou conta Anthropic. A validação real em macOS ainda está pendente.
+
+### Linux (em validação)
+
+Requer x64 ou arm64, Node.js 22+ com npm, `uv` e um navegador; com o Chrome, o Chromium ou o Edge, o Lagrange abre numa janela própria. Para guardar chaves de provedores, precisa de um chaveiro do sistema e do `secret-tool` (no Debian e no Ubuntu, `sudo apt install libsecret-tools`). No terminal, use os mesmos dois comandos do macOS.
+
+Abra **Lagrange** no menu de aplicativos. O comando fica em `~/.local/bin/lagrange`; estado e versões ficam em `~/.local/share/HarnessAI`. Para atualizar, encerre os projetos pelo app, execute o instalador e reabra. Automações com o app fechado, a janela de escolher pasta e o controle visual de aplicativos não funcionam no Linux.
 
 ### Windows
 
@@ -218,7 +224,7 @@ O que sai dela:
 
 ## Limitações conhecidas
 
-- Windows x64 é a plataforma validada (no Windows 11). O macOS está em validação; não há versão para Linux.
+- Windows x64 é a plataforma validada (no Windows 11). O macOS e o Linux estão em validação.
 - O controle visual (ver a tela, clicar, digitar) foi validado no navegador, no Blender e no Unity preparados pelo app.
 - Entre os provedores, só o DeepSeek foi validado em uso real.
 - O instalador e o desinstalador ainda não têm assinatura digital.
