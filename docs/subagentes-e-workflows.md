@@ -20,7 +20,9 @@ Com o plano pronto em **Orquestrar objetivo**, escolha a revisão e a entrega e 
 | **Um PR em rascunho por parte, empilhados** | Um PR para cada parte, na ordem |
 | **Trabalhar direto na pasta do projeto, sem cópia nem branch** | As partes rodam uma de cada vez na sua pasta, junto com o que você já mudou. Funciona sem Git |
 
-Na aba **Fluxos**, **Pausar** deixa terminar o que já começou e não começa nada novo até **Continuar**. **Parar fluxo** interrompe também o que está rodando.
+Na aba **Fluxos**, **Pausar** deixa terminar o que já começou e não começa nada novo até **Continuar**. **Parar fluxo** interrompe também o que está rodando, e **Parar este passo**, só uma parte. **Rodar tudo de novo** refaz o plano com uma orientação sua.
+
+Em cada parte do quadro você também pode pedir que ela espere a sua liberação quando ficar pronta e informar outras conferências, um comando por linha.
 
 A aba **Fluxos** mostra o tempo de cada passo pronto e a sequência mais lenta, que é a que vale dividir para terminar antes.
 
