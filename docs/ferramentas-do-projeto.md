@@ -49,6 +49,7 @@ after = ["corrigir"]
 - **Ver o que vai rodar** mostra cada passo antes de iniciar. Um arquivo com comandos pede **Liberar estes comandos**; se o arquivo mudar, a pergunta volta.
 - Uma edição só entra no projeto com **Conferir edição** e **Aplicar ao projeto**. Os passos seguintes esperam por isso.
 - Se o resultado de um agente não passa na conferência, ele recebe um pedido de correção. Depois disso, você escolhe **Repetir**, com uma orientação, ou **Seguir assim**.
+- Com `publish` no topo do arquivo, as edições são juntadas numa branch do fluxo e entregues como num [plano](subagentes-e-workflows.md#executar-um-plano-até-o-fim), sem você aplicar cada uma.
 - Com `worktrees = false` no topo do arquivo, os passos editam a própria pasta do projeto, um de cada vez. Não há o que aplicar, e funciona sem Git.
 - Só o código de saída 0 aprova um comando. O comando roda com o seu usuário.
 - Fechar o projeto interrompe o que estava em andamento. Nada recomeça sozinho: os passos interrompidos esperam a sua decisão.
@@ -62,9 +63,21 @@ after = ["corrigir"]
 | `output`, `schema` | Grava a resposta num arquivo e confere o formato. Outro passo lê com `{{steps.nome.output}}` |
 | `each`, `batch` | Repete o passo para cada item de uma lista ou de um arquivo |
 | `when` | Só roda se o valor não for vazio ou falso |
-| `gate = "ask"` | Espera a sua liberação |
+| `gate = "ask"` | Quando o passo termina, os seguintes esperam a sua liberação |
+| `skills` | Skills que o agente carrega antes de começar |
+| `tests` | Testes existentes que o passo pode mudar. Mexer em outro reprova o passo; criar testes é permitido |
+| `minutes`, `turns`, `usd` | Limites do passo: até 30 minutos, até 100 turnos e valor em US$ |
 | `more` | Arquivo em que o agente propõe novos passos, até `max_parts` |
 | `agent`, `model`, `effort` | Quem faz o passo |
+
+| Chave do arquivo | Uso |
+|---|---|
+| `at_once`, `budget`, `max_parts` | Passos ao mesmo tempo, limite em US$ e máximo de passos |
+| `review` | `standard` pede a outro modelo que revise cada edição; `strict` revisa também a segurança |
+| `publish` | `none` deixa pronto na branch, `draft` abre um PR em rascunho, `fix` também corrige os checks e `stacked` abre um PR por edição |
+| `ask` | `auto` não pergunta, `balanced` pergunta o que muda o resultado, `grill` pergunta mais e espera a sua liberação depois de cada passo de agente |
+
+**Parar este passo** interrompe só ele. **Rodar tudo de novo** recomeça do projeto como está agora, com uma orientação sua se quiser. **Execuções anteriores** guarda as últimas, e **Apagar do histórico** tira uma da lista sem mexer em branches nem arquivos.
 
 **Pedir ao agente** leva o formato à conversa para o assistente escrever o fluxo. No quadro de **Orquestrar objetivo**, **Salvar como fluxo do projeto** guarda o plano aberto e **Usar um fluxo do projeto** traz um pronto.
 
@@ -123,7 +136,7 @@ Peça, por exemplo, "pergunte à conversa do login o que ela decidiu". O assiste
 ## Extensões
 
 - **Claude Code** (`/import-claude`, `/plugins`): lê `~/.claude` e o projeto, ou um plugin ou marketplace público do GitHub, e mostra o que é compatível. O que você escolhe entra desligado. Valores de variáveis não são copiados, e hooks de plugins não são importados.
-- **Sugestões** (`/suggest`): procura uma orientação que você repetiu e propõe uma regra ou skill, com os trechos. Só cria o arquivo se você aceitar.
+- **Sugestões** (`/suggest`): procura uma orientação que você repetiu e propõe uma regra ou skill, com os trechos. O Lagrange também [procura sozinho](memoria-e-skills.md#sugestão-de-regras-e-skills). Só cria o arquivo se você aceitar.
 - **Skill desta conversa** (`/skill`): escreve um rascunho com o que esta conversa ensinou, para você revisar antes de criar.
 - **Memória da equipe** (`/team-memory`): notas em `.lagrange/memoria.md`, para versionar com o projeto.
 - **Hooks** (`/hooks`): comandos seus ao criar uma conversa, terminar uma resposta ou antes e depois de uma ferramenta. Começam desligados e rodam com o seu usuário. Antes de uma ferramenta, o código de saída 2 impede o uso dela. Não altere arquivos que o assistente está editando.
