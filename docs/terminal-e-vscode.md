@@ -84,7 +84,15 @@ Sem `--edits`, o `exec` não aprova nada. Se o turno pedir uma aprovação ou um
 | `lagrange lines handoff <n\|id> [--prompt "<texto>"]` | Passa a linha ao outro worker depois de você responder `s` |
 | `lagrange loop "<objetivo>" --until "<comando>"` | Repete até o comando passar, com `--max`, `--budget` e `--hours`. `loop status`, `stop` e `resume [fix]` cuidam do que está em andamento |
 | `lagrange plan "<objetivo>"` | O líder divide o objetivo, você confere as partes e os comandos, digita `executar` e o plano roda até o fim. Veja [Plano pelo terminal](#plano-pelo-terminal) |
-| `lagrange flow list\|run <nome> [arg=valor]` | Roda um fluxo. `status`, `stop`, `resume`, `approve`, `allow`, `retry`, `skip` e `apply <passo>` respondem ao que ele pede |
+| `lagrange flow list\|run <nome> [arg=valor]` | Roda um fluxo. `status`, `stop [passo]`, `resume`, `approve`, `allow`, `retry`, `skip` e `apply <passo>` respondem ao que ele pede |
+| `lagrange flow check\|new\|trust\|preview <nome>` | Confere, cria, libera os comandos e mostra os passos sem rodar |
+| `lagrange flow again [orientação]\|history\|budget <US$\|sem>\|delete <id>` | Refaz, lista as execuções, muda o limite e apaga uma do histórico |
+| `lagrange git status\|stage\|unstage\|revert\|undo\|commit\|push\|branches\|merge\|resolve` | O [Git do projeto](ferramentas-do-projeto.md#git), com as mesmas confirmações da janela |
+| `lagrange pr list\|watch\|unwatch\|automerge <endereço>` | Lista e acompanha pull requests e autoriza a mesclagem |
+| `lagrange agent <nome>[:modelo] "<pedido>"` | Dá um pedido a [outro agente](ferramentas-do-projeto.md#outros-agentes), numa cópia. `list`, `status`, `show`, `allow`, `deny`, `continue`, `apply`, `stop` e `discard <id>` cuidam dele |
+| `lagrange extensions hooks\|import-claude\|plugin <endereço>\|suggest\|skill\|artifacts` | As [extensões](ferramentas-do-projeto.md#extensões) do projeto |
+| `lagrange sub [editar] "<pedido>"`, `fork` | Um subagente à parte; uma cópia da conversa |
+| `lagrange advisor\|ready-check on\|off` | O conselheiro do loop e a conferência do fim da resposta |
 | `lagrange fanout "<pedido>" [--count 2-5]` | Compara soluções (`--models a/b,c/d` escolhe os modelos). Depois, `fanout show <id>` e `fanout apply <id>` |
 | `lagrange verify`, `refute`, `advise` | Confere um comando numa cópia, um texto ou uma dúvida |
 | `--detach` nos cinco acima | Começa e devolve o terminal. O trabalho segue no Lagrange |
@@ -151,7 +159,7 @@ Ele completa subcomandos e opções e, depois de `model` ou `effort`, os valores
 
 ## Comandos de barra
 
-Digite `/` na conversa do terminal para ver a lista com o que cada um faz (↑/↓ escolhe, Tab completa, Enter roda). Os comandos do projeto também aparecem ali e em `/ajuda`, e rodam como na janela. A maior parte das [Ferramentas do projeto](ferramentas-do-projeto.md) tem um comando aqui; Git, extensões e editor são só da janela.
+Digite `/` na conversa do terminal para ver a lista com o que cada um faz (↑/↓ escolhe, Tab completa, Enter roda). Os comandos do projeto também aparecem ali e em `/ajuda`, e rodam como na janela. A maior parte das [Ferramentas do projeto](ferramentas-do-projeto.md) tem um comando aqui, e os nomes usados na janela, como `/commit`, também funcionam. O editor é só da janela.
 
 | Comando | O que faz |
 |---|---|
@@ -173,7 +181,9 @@ Digite `/` na conversa do terminal para ver a lista com o que cada um faz (↑/�
 | `/assinatura [liga\|desliga]` | Liga ou desliga os workers por assinatura (Claude Code, Codex) nesta conversa; a primeira vez pede que você digite `ligar`. `/assinatura passagem on\|off` e `/assinatura revisao on\|off` mudam a passagem automática e a revisão cruzada da conta |
 | `/consumo` | Tokens e custo nesta conversa, hoje e no projeto ([Custo](custo.md)) |
 | `/status` | Projeto, modelo e modo de acesso |
-| `/revisar [--fix]` | Revisa as mudanças não commitadas: cada achado com severidade, `arquivo:linha`, evidência e ação sugerida. `--fix` também pede a correção, com teste primeiro |
+| `/revisar [quick\|standard\|deep] [--fix]` | Revisa as mudanças não commitadas: cada achado com severidade, `arquivo:linha`, evidência e ação sugerida. `--fix` também pede a correção, com teste primeiro |
+| `/simplificar`, `/seguranca` | A mesma revisão, voltada a simplificação ou segurança |
+| `/git`, `/prs`, `/extensoes`, `/agente`, `/separado`, `/bifurcar`, `/conselheiro`, `/conferencia` | Como `git`, `pr`, `extensions`, `agent`, `sub`, `fork`, `advisor` e `ready-check` |
 | `/loop`, `/fluxo`, `/comparar`, `/verificar`, `/refutar`, `/conselho` | Como `loop`, `flow`, `fanout`, `verify`, `refute` e `advise` |
 | `/tarefas`, `/pastas`, `/recursos` | Como `tasks`, `folders` e `features` |
 | `/diff [arquivo]` | Arquivos alterados (● marca os desta conversa); com um arquivo, as linhas |
