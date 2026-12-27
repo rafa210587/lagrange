@@ -1,6 +1,6 @@
 # Aplicativos
 
-Como o assistente usa o navegador, o Blender, o Unity, o Aseprite, janelas de outros programas e o GitHub. Tudo aqui é do Windows; no macOS não há controle visual de janelas.
+Como o assistente usa o navegador, o Blender, o Unity, o Aseprite, janelas de outros programas e o GitHub. Tudo aqui é do Windows; no macOS e no Linux não há controle visual de janelas.
 
 As opções ficam em **Configurações → Capacidades**, nas seções **Aplicativos** e **Web**. Você não precisa abrir nada antes: peça no chat ("abra a cena no Blender", "teste o login do site") e o assistente pede o que falta.
 
