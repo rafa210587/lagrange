@@ -49,6 +49,12 @@ No terminal, `/lembrar <texto>` guarda uma memória e `lagrange memory export` /
 
 Notas em `.lagrange/memoria.md`, versionadas com o projeto e lidas em todas as conversas. Edite em **Ferramentas do projeto → Extensões**; veja [Ferramentas do projeto](ferramentas-do-projeto.md#extensões).
 
+## Sugestão de regras e skills
+
+Quando uma conversa fica parada por 10 minutos e tem mensagens suas novas o bastante, um modelo procura uma orientação que você repetiu. Se achar, um aviso propõe uma regra ou skill; ela só é criada se você aceitar em **Ferramentas do projeto → Extensões** ou com `/suggest-keep`. `/suggest-skip` recusa.
+
+Procura no máximo uma vez por dia em cada projeto e gasta até US$ 0,10 por dia. Para desligar, use `/features sugestoes off`.
+
 ## Skills
 
 Uma skill é uma pasta com um `SKILL.md`: instruções que o assistente carrega quando a tarefa pede. Ele sempre vê o nome e a descrição; o arquivo inteiro só entra no contexto quando usado.
