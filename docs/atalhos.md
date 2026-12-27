@@ -19,6 +19,8 @@ As teclas do app, da conversa no terminal (`lagrange`) e da extensão do VS Code
 | Buscar conversas | Ctrl+K |
 | Voltar à conversa anterior | Alt+← |
 | Avançar para a próxima conversa | Alt+→ |
+| Próxima aba / aba anterior | Alt+PageDown / Alt+PageUp |
+| Fechar a aba | Alt+W |
 | Barra lateral | Ctrl+B |
 | Atalhos de teclado | Ctrl+/ |
 | Enviar a mensagem | Enter |
@@ -31,6 +33,7 @@ Desfazer, Refazer, Recortar, Copiar e Selecionar tudo valem para o texto que voc
 Outras teclas no app:
 
 - Nas sugestões de `@` e `/` da caixa de mensagem: ↑/↓ escolhe, Enter ou Tab insere, Esc fecha.
+- Nas abas de conversa, com foco: ←/→ escolhem, Ctrl+Shift+←/→ movem e Delete fecha. O botão do meio do mouse também fecha.
 - No menu (depois de Alt ou F10): setas, Home e End navegam; Esc fecha.
 - Na borda da barra lateral, com foco: ←/→ ajustam a largura; Home e End vão ao mínimo e ao máximo.
 - Em **Ferramentas do projeto → Arquivos**: Ctrl+S salva, Ctrl+F localiza, Ctrl+G vai à linha, Ctrl+/ comenta, Alt+↑/↓ move a linha, Ctrl+Shift+D duplica e Ctrl+M devolve o Tab à navegação.
