@@ -42,7 +42,7 @@ Para preparar, reverter e commitar pela janela, veja [Ferramentas do projeto](fe
 
 A integração junta a branch da worktree ao projeto de origem. Ela é feita **a partir do projeto de origem**, nunca de dentro da worktree.
 
-1. Na worktree, commite o trabalho. Peça ao assistente, use **Ferramentas do projeto → Git** ou o seu próprio Git. A integração só leva o que está commitado, e a worktree precisa estar sem alterações pendentes.
+1. Na worktree, commite o trabalho. Peça ao assistente, use **Código → Git** ou o seu próprio Git. A integração só leva o que está commitado, e a worktree precisa estar sem alterações pendentes.
 2. Feche a worktree: no **⋮** dela em **Projetos**, **Fechar projeto**.
 3. Abra o projeto de origem. Se você estiver dentro da worktree, **Configurações → Projeto** mostra **Abrir projeto de origem**.
 4. No projeto de origem, vá em **Configurações → Projeto → Áreas de trabalho isoladas** e escolha a tarefa em **Tarefa Worktree**. O diff contra o commit de partida aparece sozinho. **Revisar alterações** lê esse diff de novo.
