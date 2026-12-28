@@ -36,7 +36,7 @@ Outras teclas no app:
 - Nas abas de conversa, com foco: ←/→ escolhem, Ctrl+Shift+←/→ movem e Delete fecha. O botão do meio do mouse também fecha.
 - No menu (depois de Alt ou F10): setas, Home e End navegam; Esc fecha.
 - Na borda da barra lateral, com foco: ←/→ ajustam a largura; Home e End vão ao mínimo e ao máximo.
-- Em **Ferramentas do projeto → Arquivos**: Ctrl+S salva, Ctrl+F localiza, Ctrl+G vai à linha, Ctrl+/ comenta, Alt+↑/↓ move a linha, Ctrl+Shift+D duplica e Ctrl+M devolve o Tab à navegação.
+- Em **Código → Arquivos**: Ctrl+S salva, Ctrl+F localiza, Ctrl+G vai à linha, Ctrl+/ comenta, Alt+↑/↓ move a linha, Ctrl+Shift+D duplica e Ctrl+M devolve o Tab à navegação.
 - Numa conversa aberta ao lado: Enter envia, Shift+Enter quebra a linha.
 - Na mensagem para um subagente: Ctrl+Enter envia ou adiciona à fila.
 - No visualizador de imagens anexadas: ←/→ passam de imagem, Esc fecha.
