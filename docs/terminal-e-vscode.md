@@ -45,6 +45,7 @@ Sem `-c`/`-r`, cada `exec` cria uma conversa nova.
 | `--output json` | Um objeto JSON no fim: `sessionID`, `status`, `tools` (as etapas), `text` e, se houve, `error` |
 | `--output stream-json` | Uma linha JSON por evento: `start`, `text_delta` (a resposta enquanto é escrita), `tool` (etapa `running`/`completed`/`error`), `approval`, `text`, `error` e sempre `done` no fim |
 | `-i`, `--image <arquivo>` | Anexa uma imagem (PNG, JPEG, GIF ou WebP, até 5 MB). Repetível |
+| `--model <provedor/modelo>`, `--effort <nível>` | Fixa o modelo e o esforço da conversa deste turno. O do projeto não muda. Aceita também um nome criado com `lagrange model alias` |
 | `--plan` | Turno em modo plano: nada é alterado |
 | `--edits` | Aprova as edições de arquivos deste turno. O resto continua pedindo você |
 | `--subscription` | Turno com o trabalho delegado ao Claude Code ou ao Codex, na sua assinatura |
@@ -75,6 +76,7 @@ Sem `--edits`, o `exec` não aprova nada. Se o turno pedir uma aprovação ou um
 | `lagrange model` | Lista os modelos disponíveis (`*` marca o atual) |
 | `lagrange model <provedor/modelo>` | Troca o modelo do projeto, como no app |
 | `lagrange model alias <nome> [provedor/modelo [esforço]]` | Dá um nome seu a um modelo, que passa a valer em `model` e no app. `model alias` lista; `model alias remove <nome>` tira |
+| `lagrange models [--json]` | Os modelos conectados, com o contexto e os esforços de cada um |
 | `lagrange effort [nível\|padrão]` | Mostra os níveis do modelo atual ou troca o esforço de raciocínio |
 | `lagrange memory export [arquivo.md\|arquivo.json]` | Exporta a memória do projeto; sem arquivo, escreve o Markdown no terminal |
 | `lagrange memory import <arquivo>` | Importa `.md`, `.markdown`, `.txt` (um item por linha, `- texto`) ou uma exportação JSON do Lagrange. Cria só **propostas**, que você confirma no app ou com `/memoria` |
@@ -84,11 +86,12 @@ Sem `--edits`, o `exec` não aprova nada. Se o turno pedir uma aprovação ou um
 | `lagrange lines handoff <n\|id> [--prompt "<texto>"]` | Passa a linha ao outro worker depois de você responder `s` |
 | `lagrange loop "<objetivo>" --until "<comando>"` | Repete até o comando passar, com `--max`, `--budget` e `--hours`. `loop status`, `stop` e `resume [fix]` cuidam do que está em andamento |
 | `lagrange plan "<objetivo>"` | O líder divide o objetivo, você confere as partes e os comandos, digita `executar` e o plano roda até o fim. Veja [Plano pelo terminal](#plano-pelo-terminal) |
-| `lagrange flow list\|run <nome> [arg=valor]` | Roda um fluxo. `status`, `stop [passo]`, `resume`, `approve`, `allow`, `retry`, `skip` e `apply <passo>` respondem ao que ele pede |
+| `lagrange flow list\|run <nome> ["<objetivo>"] [arg=valor]` | Roda um fluxo. `status`, `stop [passo]`, `resume`, `approve`, `allow`, `retry`, `skip` e `apply <passo>` respondem ao que ele pede |
 | `lagrange flow check\|new\|trust\|preview <nome>` | Confere, cria, libera os comandos e mostra os passos sem rodar |
 | `lagrange flow again [orientação]\|history\|budget <US$\|sem>\|delete <id>` | Refaz, lista as execuções, muda o limite e apaga uma do histórico |
+| `lagrange flow update\|cleanup\|events [id]` | Adota o arquivo editado, limpa as cópias das partes e mostra a linha do tempo. `--adopt` com `resume` ou `retry` faz a adoção antes de continuar |
 | `lagrange git status\|stage\|unstage\|revert\|undo\|commit\|push\|branches\|merge\|resolve` | O [Git do projeto](ferramentas-do-projeto.md#git), com as mesmas confirmações da janela |
-| `lagrange pr list\|watch\|unwatch\|automerge <endereço>` | Lista e acompanha pull requests e autoriza a mesclagem |
+| `lagrange pr list\|show\|fix\|watch\|unwatch\|automerge <endereço> [on\|off]\|poll` | Mostra, corrige e acompanha pull requests e autoriza a mesclagem. `watch` aceita `--max-fixes` e `--idle-hours`; `poll --force` confere agora |
 | `lagrange agent <nome>[:modelo] "<pedido>"` | Dá um pedido a [outro agente](ferramentas-do-projeto.md#outros-agentes), numa cópia. `list`, `status`, `show`, `allow`, `deny`, `continue`, `apply`, `stop` e `discard <id>` cuidam dele |
 | `lagrange extensions hooks\|import-claude\|plugin <endereço>\|suggest\|skill\|artifacts` | As [extensões](ferramentas-do-projeto.md#extensões) do projeto |
 | `lagrange sub [editar] "<pedido>"`, `fork` | Um subagente à parte; uma cópia da conversa |
@@ -120,12 +123,14 @@ Integrar, liberar e descartar exigem um terminal interativo e a palavra digitada
 | `--publish none\|draft\|fix\|stacked\|folder` | A [entrega](subagentes-e-workflows.md#executar-um-plano-até-o-fim). `folder` trabalha direto na pasta |
 | `--also <pasta\|dono/nome,...>` | Um plano em cada repositório; cada líder lê os outros e só muda o seu. `--in-order` roda um depois do outro |
 | `--at-once <1-5>`, `--budget <US$>` | Partes ao mesmo tempo e limite de gasto |
+| `--branch <nome>`, `--cleanup` | Nome da branch; apaga as cópias das partes no fim |
+| `--quiet` | Mostra o plano e o resultado, sem o andamento |
 | `--yes` | Não pergunta. Os comandos do plano rodam sem você os ver antes. Se outro modelo aponta um problema no plano, ele ainda espera você |
 | `--hold` | Continua esperando quando algo precisa de você, em vez de sair com 2 |
 | `--timeout <segundos>` | Sai com 124; o plano segue no Lagrange |
 | `--json` | Só o resultado, em JSON |
 
-`lagrange plan run -r <id>` continua ou acompanha o plano de uma conversa. Dentro da conversa, use `/orquestrar <objetivo>` e depois `/orquestrar executar`.
+`lagrange plan run -r <id>` continua ou acompanha o plano de uma conversa. `lagrange plan wait -r <id>` só espera e não muda nada: sai com 0 se terminou, 2 se precisa de você, 3 se falhou e 124 se passou do tempo. Dentro da conversa, use `/orquestrar <objetivo>` e depois `/orquestrar executar`.
 
 Para registrar o Lagrange no Claude Code, na pasta do projeto:
 
