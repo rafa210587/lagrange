@@ -65,6 +65,14 @@ Quando o assistente quer fazer algo com efeito, aparece um cartão de aprovaçã
 
 **Buscar conversas** (**Ctrl+K**) procura nos títulos e nas mensagens. **Mostrar arquivadas** inclui as arquivadas.
 
+## Dividir a tela
+
+**Ctrl+\\**, o botão de dividir no topo ou uma aba arrastada para a conversa abre outra conversa ao lado, até três na tela. Cada uma continua respondendo e aceita mensagens. As páginas da barra lateral também abrem ao lado: arraste a borda para mudar a largura.
+
+## Elo
+
+**Elo** fica na barra lateral e conhece as telas do app. Peça "abra as automações" ou "onde vejo os pull requests?" e ele abre a tela certa, neste projeto ou em outro. Um texto preparado por ele espera no campo: confirmar, enviar e aprovar continuam com você.
+
 ## Trazer um repositório do GitHub
 
 Ao escolher um projeto, clique em **Trazer do GitHub** ou use `/repo dono/nome`. Busque um repositório seu ou informe `dono/nome` ou um endereço `https://`. Com o `gh` conectado, a busca inclui os privados. O repositório vai para `~/Code`, ou para a pasta que você escolher, e entra na lista de projetos. Uma pasta que já existe só é usada se for o mesmo repositório.
