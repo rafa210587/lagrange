@@ -56,18 +56,24 @@ run = "npm test"
 after = ["corrigir"]
 ```
 
-- Cada passo tem um `goal`, para um agente, ou um `run`, para um comando. Com `area`, o agente edita numa cópia; sem ela, só lê.
+- Cada passo tem um `goal`, para um agente, um `run`, para um comando, ou um `wait`, para um comando que se repete até passar. Com `area`, o agente edita numa cópia; sem ela, só lê.
 - **Ver o que vai rodar** mostra cada passo antes de iniciar. Um arquivo com comandos pede **Liberar estes comandos**; se o arquivo mudar, a pergunta volta.
 - Uma edição só entra no projeto com **Conferir edição** e **Aplicar ao projeto**. Os passos seguintes esperam por isso.
 - Se o resultado de um agente não passa na conferência, ele recebe um pedido de correção. Depois disso, você escolhe **Repetir**, com uma orientação, ou **Seguir assim**.
 - Com `publish` no topo do arquivo, as edições são juntadas numa branch do fluxo e entregues como num [plano](subagentes-e-workflows.md#executar-um-plano-até-o-fim), sem você aplicar cada uma.
 - Com `worktrees = false` no topo do arquivo, os passos editam a própria pasta do projeto, um de cada vez. Não há o que aplicar, e funciona sem Git.
+- `{{goal}}` é o objetivo que você digita ao iniciar; não precisa declarar. Ele nunca entra num comando.
+- Se o arquivo muda com o fluxo em andamento, **Adotar o arquivo editado** vale para os passos que ainda esperam e para os que falharam. Os que já começaram ficam como estão.
+- **Limpar cópias das partes** apaga as pastas de trabalho depois da entrega. As branches ficam, e fica também a cópia com algo fora da branch.
+- **Linha do tempo** mostra quando cada passo mudou de estado.
 - Só o código de saída 0 aprova um comando. O comando roda com o seu usuário.
 - Fechar o projeto interrompe o que estava em andamento. Nada recomeça sozinho: os passos interrompidos esperam a sua decisão.
 
 | Chave do passo | Uso |
 |---|---|
-| `after` | Passos que precisam terminar antes |
+| `after` | Passos que precisam terminar antes. `"passo@committed"` não espera a revisão dele |
+| `wait`, `interval`, `timeout` | Comando que se repete a cada `interval` segundos (30) até passar ou até `timeout` (3600). Não ocupa vaga dos outros |
+| `seconds` | Tempo máximo de cada comando do passo |
 | `check` | Comando que confere a edição |
 | `lint` | Comando rápido que roda antes do `check`. Só conta o que não aparecia antes da edição |
 | `hooks` | Lista de comandos que rodam depois da edição, antes do `check` |
@@ -86,9 +92,12 @@ after = ["corrigir"]
 | `at_once`, `budget`, `max_parts` | Passos ao mesmo tempo, limite em US$ e máximo de passos |
 | `review` | `standard` pede a outro modelo que revise cada edição; `strict` revisa também a segurança |
 | `publish` | `none` deixa pronto na branch, `draft` abre um PR em rascunho, `fix` também corrige os checks e `stacked` abre um PR por edição |
+| `cleanup = true` | Com `publish`, apaga as cópias das partes no fim |
 | `ask` | `auto` não pergunta, `balanced` pergunta o que muda o resultado, `grill` pergunta mais e espera a sua liberação depois de cada passo de agente |
 
 **Parar este passo** interrompe só ele. **Rodar tudo de novo** recomeça do projeto como está agora, com uma orientação sua se quiser. **Execuções anteriores** guarda as últimas, e **Apagar do histórico** tira uma da lista sem mexer em branches nem arquivos.
+
+**Criar modelo** oferece dois começos: ler e revisar módulos, ou **Implementar um pedido, revisar e abrir PR**, em que você só digita o objetivo.
 
 **Pedir ao agente** leva o formato à conversa para o assistente escrever o fluxo. No quadro de **Orquestrar objetivo**, **Salvar como fluxo do projeto** guarda o plano aberto e **Usar um fluxo do projeto** traz um pronto.
 
@@ -142,7 +151,7 @@ Peça, por exemplo, "pergunte à conversa do login o que ela decidiu". O assiste
 - Arquivos de segredos ficam ocultos e não são preparados por aqui.
 - Hooks do Git do repositório, como `pre-commit`, não rodam nestas ações.
 
-**Pull requests** precisa do `gh` conectado à sua conta. O Lagrange confere cada um a cada 3 minutos, com o projeto aberto, e pede correções à conversa quando um check falha, há conflito ou chega um comentário, até 3 vezes. **Autorizar mesclagem** vale só para a revisão mostrada: um commit novo cancela a autorização.
+**Pull requests** precisa do `gh` conectado à sua conta. O Lagrange confere cada um a cada 3 minutos, com o projeto aberto, e pede correções à conversa quando um check falha, há conflito ou há comentários: até 3 seguidas e 6 ao todo, ou o número que você escolher. Depois que tudo passa, ele continua olhando até o pull request fechar e só volta a agir se algo falhar. As correções param após 24 horas sem commit novo. **Corrigir agora** pede uma correção na hora. **Autorizar mesclagem** vale só para a revisão mostrada: um commit novo cancela a autorização, e **Retirar autorização** também.
 
 ## Extensões
 
@@ -155,9 +164,9 @@ Peça, por exemplo, "pergunte à conversa do login o que ela decidiu". O assiste
 
 ## Editor
 
-`/edit <arquivo>` abre um arquivo de texto UTF-8 de até 2 MB, com cores, números de linha, localizar e substituir. **Mudanças** mostra o que você ainda não salvou ou, sem isso, a última mudança do arquivo enquanto estava aberto. **Prévia** mostra Markdown.
+`/edit <arquivo>` abre um arquivo de texto UTF-8 de até 2 MB, com cores, números de linha, localizar e substituir. **Mudanças** mostra o que você ainda não salvou ou, sem isso, a última mudança do arquivo enquanto estava aberto. **Prévia** mostra Markdown. Vários arquivos ficam abertos em abas, e a árvore marca o que mudou desde o último commit.
 
-Quando o agente muda o arquivo aberto, o texto novo aparece sozinho com as linhas marcadas. Se você tem algo não salvo, nada é trocado e salvar por cima é recusado. Não há autocompletar nem múltiplos cursores.
+Quando o agente muda o arquivo aberto, o texto novo aparece sozinho com as linhas marcadas. Se você tem algo não salvo, nada é trocado e salvar por cima é recusado.
 
 ## Guia
 
