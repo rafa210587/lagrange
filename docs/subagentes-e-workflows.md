@@ -16,9 +16,11 @@ Com o plano pronto em **Orquestrar objetivo**, escolha a revisão e a entrega e 
 |---|---|
 | **Só deixar pronto na branch** | Nada sai do computador |
 | **Enviar a branch e abrir um PR em rascunho** | Usa o seu `gh` |
-| **PR em rascunho, corrigindo os checks que falharem** | Também pede correções quando um check falha |
+| **PR em rascunho, corrigindo os checks que falharem** | Também pede correções quando um check falha ou há conflito, e continua olhando até o PR fechar |
 | **Um PR em rascunho por parte, empilhados** | Um PR para cada parte, na ordem |
 | **Trabalhar direto na pasta do projeto, sem cópia nem branch** | As partes rodam uma de cada vez na sua pasta, junto com o que você já mudou. Funciona sem Git |
+
+Você pode dar o **Nome da branch**; sem nome, ele vem do objetivo. O título e a descrição do PR são escritos a partir do que mudou. **Apagar as cópias das partes depois de juntar** libera o espaço no fim.
 
 Na aba **Fluxos**, **Pausar** deixa terminar o que já começou e não começa nada novo até **Continuar**. **Parar fluxo** interrompe também o que está rodando, e **Parar este passo**, só uma parte. **Rodar tudo de novo** refaz o plano com uma orientação sua.
 
