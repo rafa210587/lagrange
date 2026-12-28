@@ -21,6 +21,7 @@ As teclas do app, da conversa no terminal (`lagrange`) e da extensão do VS Code
 | Avançar para a próxima conversa | Alt+→ |
 | Próxima aba / aba anterior | Alt+PageDown / Alt+PageUp |
 | Fechar a aba | Alt+W |
+| Dividir a tela com outra conversa | Ctrl+\\ |
 | Barra lateral | Ctrl+B |
 | Atalhos de teclado | Ctrl+/ |
 | Enviar a mensagem | Enter |
