@@ -4,7 +4,7 @@ Como criar uma tarefa que o assistente roda sozinho de tempos em tempos, o que e
 
 ## Criar
 
-1. Abra o projeto e, no painel à direita, a aba **Automações**.
+1. Abra o projeto e, na barra lateral, **Automações**.
 2. Em **Nova automação**, preencha:
    - **Nome**: até 60 caracteres, letras, números, espaço, `_`, `.` e `-`; único no projeto.
    - **O que ela deve fazer**: o pedido, até 8.000 caracteres.
@@ -45,7 +45,7 @@ Cada execução é uma conversa com o título **Automação: <nome>**. Se você 
 
 ## Resultados
 
-A seção **Resultados** da aba **Automações** lista as execuções mais recentes; um ponto na aba indica que há resultado não lido. Cada cartão mostra o estado, quando começou, quanto tempo levou, o custo e o resumo que o assistente escreveu:
+A seção **Resultados** da página **Automações** lista as execuções mais recentes; um ponto em **Automações**, na barra lateral, indica que há resultado não lido. Cada cartão mostra o estado, quando começou, quanto tempo levou, o custo e o resumo que o assistente escreveu:
 
 | Estado | Significado |
 |---|---|
