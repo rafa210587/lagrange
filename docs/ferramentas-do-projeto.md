@@ -1,8 +1,19 @@
 # Ferramentas do projeto
 
-Qualidade, fluxos, tarefas, memória, pastas, Git, extensões e editor, em **⋮ → Ferramentas do projeto** no topo da janela, num projeto de código. Cada ação tem também um comando de barra na caixa de mensagem.
+As ferramentas ficam em páginas da barra lateral, no lugar da conversa. Clicar de novo no item, **Esc** ou **✕** volta para ela. Cada ação tem também um comando de barra na caixa de mensagem.
 
-As abas **Qualidade**, **Fluxos**, **Pastas** e **Git** usam a conversa aberta.
+| Página | O que tem |
+| --- | --- |
+| **Artefatos** | Os arquivos que as conversas deste projeto geraram, com busca, e os seus artefatos do claude.ai |
+| **Código** | Git, arquivos, qualidade, outros agentes e pastas |
+| **Tarefas** | O que está em andamento, parado ou esperando você |
+| **Automações** | As agendadas e os fluxos do projeto |
+| **Aprovações** | Os pedidos de todas as conversas do projeto, para responder ali mesmo, e o que espera nos outros |
+| **Extensões** | Plugins, regras e skills, sugestões, hooks, memória e memória da equipe |
+
+Fora de um projeto de código aparecem só **Artefatos**, **Automações** e **Aprovações**. **Comandos** está no menu **…** do topo.
+
+**Git**, **Qualidade**, **Pastas** e **Fluxos** usam a conversa aberta.
 
 ## Tarefas
 
