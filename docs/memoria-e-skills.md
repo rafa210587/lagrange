@@ -24,7 +24,7 @@ O assistente pode propor uma memória durante a conversa. Ela aparece ali mesmo 
 Vem ligada. Uma vez por dia, com o projeto aberto, o seu modelo lê até 5 conversas com novidade e procura o que vale lembrar. Isso gasta tokens do modelo escolhido.
 
 - O que você disse com todas as letras é guardado e avisado.
-- O que o modelo deduziu, ou vale para a equipe, espera em **Ferramentas do projeto → Memória** até você escolher **Guardar** ou **Descartar**.
+- O que o modelo deduziu, ou vale para a equipe, espera em **Extensões → Memória** até você escolher **Guardar** ou **Descartar**.
 - Tudo o que foi guardado sozinho fica listado ali, com **Esquecer**.
 
 Para desligar, desmarque **Procurar sozinho o que vale lembrar** ou use `/features revisao-da-memoria off`. **Aprender com esta conversa** (`/learn`) faz a leitura na hora.
@@ -47,11 +47,11 @@ No terminal, `/lembrar <texto>` guarda uma memória e `lagrange memory export` /
 
 ### Memória da equipe
 
-Notas em `.lagrange/memoria.md`, versionadas com o projeto e lidas em todas as conversas. Edite em **Ferramentas do projeto → Extensões**; veja [Ferramentas do projeto](ferramentas-do-projeto.md#extensões).
+Notas em `.lagrange/memoria.md`, versionadas com o projeto e lidas em todas as conversas. Edite em **Extensões → Memória da equipe**; veja [Ferramentas do projeto](ferramentas-do-projeto.md#extensões).
 
 ## Sugestão de regras e skills
 
-Quando uma conversa fica parada por 10 minutos e tem mensagens suas novas o bastante, um modelo procura uma orientação que você repetiu. Se achar, um aviso propõe uma regra ou skill; ela só é criada se você aceitar em **Ferramentas do projeto → Extensões** ou com `/suggest-keep`. `/suggest-skip` recusa.
+Quando uma conversa fica parada por 10 minutos e tem mensagens suas novas o bastante, um modelo procura uma orientação que você repetiu. Se achar, um aviso propõe uma regra ou skill; ela só é criada se você aceitar em **Extensões → Sugestões** ou com `/suggest-keep`. `/suggest-skip` recusa.
 
 Procura no máximo uma vez por dia em cada projeto e gasta até US$ 0,10 por dia. Para desligar, use `/features sugestoes off`.
 
